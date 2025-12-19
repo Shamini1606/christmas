@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Swing Christmas Tree</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #0b1d26, #000);
+            overflow: hidden;
+        }
+
+        .rope {
+            position: absolute;
+            top: 0;
+            width: 4px;
+            height: 180px;
+            background: linear-gradient(#ccc, #777);
+        }
+
+        .tree-wrapper {
+            transform-origin: top center;
+            animation: swing 3.5s ease-in-out infinite;
+        }
+
+        .tree {
+            width: 0;
+            height: 0;
+            border-left: 80px solid transparent;
+            border-right: 80px solid transparent;
+            border-bottom: 140px solid #0f9d58;
+            position: relative;
+        }
+
+        .tree::before {
+            content: "";
+            position: absolute;
+            top: 40px;
+            left: -65px;
+            border-left: 65px solid transparent;
+            border-right: 65px solid transparent;
+            border-bottom: 120px solid #13b96f;
+        }
+
+        .tree::after {
+            content: "";
+            position: absolute;
+            top: 80px;
+            left: -50px;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 100px solid #19d384;
+        }
+
+        .star {
+            position: absolute;
+            top: -25px;
+            left: -15px;
+            font-size: 30px;
+            color: gold;
+            text-shadow: 0 0 15px gold;
+        }
+
+        .base {
+            width: 30px;
+            height: 40px;
+            background: #6b3e26;
+            margin: auto;
+        }
+
+        .lights span {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: blink 1.5s infinite alternate;
+        }
+
+        .lights span:nth-child(1) {
+            background: red;
+            top: 40px;
+            left: -30px;
+        }
+
+        .lights span:nth-child(2) {
+            background: yellow;
+            top: 70px;
+            left: 20px;
+            animation-delay: .3s;
+        }
+
+        .lights span:nth-child(3) {
+            background: cyan;
+            top: 100px;
+            left: -10px;
+            animation-delay: .6s;
+        }
+
+        @keyframes swing {
+            0% {
+                transform: rotate(-8deg);
+            }
+
+            50% {
+                transform: rotate(8deg);
+            }
+
+            100% {
+                transform: rotate(-8deg);
+            }
+        }
+
+        @keyframes blink {
+            from {
+                opacity: .4;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="rope"></div>
+
+    <div class="tree-wrapper">
+        <div class="tree">
+            <div class="star">★</div>
+            <div class="lights">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+        <div class="base"></div>
+    </div>
+</body>
+
+</html>

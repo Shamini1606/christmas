@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Neon Christmas Tree</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            background: radial-gradient(circle at top, #081b29, #000);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Snow particles */
+        .snow {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: snow 10s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes snow {
+            0% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(110vh);
+            }
+        }
+
+        /* Tree wrapper */
+        .tree {
+            position: relative;
+            width: 260px;
+            height: 420px;
+        }
+
+        /* Star */
+        .star {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            color: #ffe600;
+            text-shadow: 0 0 15px #ffe600, 0 0 30px #ffea00;
+            animation: starGlow 2s infinite alternate;
+        }
+
+        @keyframes starGlow {
+            0% {
+                transform: translateX(-50%) scale(1);
+            }
+
+            100% {
+                transform: translateX(-50%) scale(1.2);
+            }
+        }
+
+        /* Tree layers */
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 130px solid transparent;
+            border-right: 130px solid transparent;
+            border-bottom: 90px solid rgba(0, 255, 180, 0.25);
+            filter: drop-shadow(0 0 20px #00ffcc);
+            animation: glow 3s infinite alternate;
+        }
+
+        .layer:nth-child(2) {
+            top: 40px;
+        }
+
+        .layer:nth-child(3) {
+            top: 100px;
+        }
+
+        .layer:nth-child(4) {
+            top: 160px;
+        }
+
+        .layer:nth-child(5) {
+            top: 220px;
+        }
+
+        @keyframes glow {
+            0% {
+                filter: drop-shadow(0 0 15px #00ffcc);
+            }
+
+            100% {
+                filter: drop-shadow(0 0 35px #00ffd5);
+            }
+        }
+
+        /* Lights */
+        .light {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Trunk */
+        .trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 60px;
+            background: #5a2d0c;
+            box-shadow: 0 0 15px #ff8800;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Snow -->
+    <div class="snow" style="left:10%; animation-delay:0s"></div>
+    <div class="snow" style="left:30%; animation-delay:2s"></div>
+    <div class="snow" style="left:50%; animation-delay:4s"></div>
+    <div class="snow" style="left:70%; animation-delay:1s"></div>
+    <div class="snow" style="left:90%; animation-delay:3s"></div>
+
+    <div class="tree">
+        <div class="star">★</div>
+
+        <div class="layer"></div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+        <div class="layer"></div>
+
+        <!-- Neon lights -->
+        <div class="light" style="top:80px; left:90px; background:#ff0080; box-shadow:0 0 15px #ff0080;"></div>
+        <div class="light" style="top:120px; left:150px; background:#00ffff; box-shadow:0 0 15px #00ffff;"></div>
+        <div class="light" style="top:160px; left:110px; background:#ffee00; box-shadow:0 0 15px #ffee00;"></div>
+        <div class="light" style="top:200px; left:160px; background:#ff6600; box-shadow:0 0 15px #ff6600;"></div>
+        <div class="light" style="top:240px; left:100px; background:#00ff00; box-shadow:0 0 15px #00ff00;"></div>
+
+        <div class="trunk"></div>
+    </div>
+
+</body>
+
+</html>

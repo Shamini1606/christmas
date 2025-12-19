@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Neon Christmas Tree</title>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            background: #000;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="tree"></canvas>
+
+    <script>
+        const canvas = document.getElementById("tree");
+        const ctx = canvas.getContext("2d");
+
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+
+        const particles = [];
+        const colors = ["#00ffff", "#ffffff"]; // blue + white
+
+        /* Tree shape generator (TOP → BOTTOM) */
+        function generateTreePoints() {
+            const points = [];
+            const centerX = canvas.width / 2;
+            const startY = canvas.height * 0.15;
+            const levels = 14;
+
+            for (let i = 0; i < levels; i++) {
+                const y = startY + i * 35;
+                const width = i * 22; // increases downward
+                for (let x = -width; x <= width; x += 10) {
+                    points.push({ x: centerX + x, y });
+                }
+            }
+            return points;
+        }
+
+        class Particle {
+            constructor(tx, ty) {
+                this.tx = tx;
+                this.ty = ty;
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 300;
+                this.size = Math.random() * 2 + 1;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.speed = Math.random() * 0.04 + 0.03;
+            }
+
+            update() {
+                this.x += (this.tx - this.x) * this.speed;
+                this.y += (this.ty - this.y) * this.speed;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.shadowBlur = 20;
+                ctx.shadowColor = this.color;
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        /* Create tree particles */
+        const treePoints = generateTreePoints();
+        treePoints.forEach(p => particles.push(new Particle(p.x, p.y)));
+
+        /* Star */
+        function drawStar() {
+            ctx.font = "40px Arial";
+            ctx.textAlign = "center";
+            ctx.fillStyle = "#ffffff";
+            ctx.shadowBlur = 30;
+            ctx.shadowColor = "#00ffff";
+            ctx.fillText("★", canvas.width / 2, canvas.height * 0.1);
+        }
+
+        /* Animation loop */
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            drawStar();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        /* Resize support */
+        window.addEventListener("resize", () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+        });
+    </script>
+</body>
+
+</html>
